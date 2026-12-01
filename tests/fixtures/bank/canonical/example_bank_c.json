@@ -1,0 +1,13 @@
+{"source": "Example Trust Bank PLC", "document": "Balance Confirmation (synthetic; NTB-style layout)", "letter_date": "2026-11-01", "as_at": "2026-03-31",
+ "deposits": [
+  {"institution": "Example Trust Bank PLC", "account": "300000000001", "kind": "fixed", "currency": "LKR", "balance": 460000.00, "interest": 40000.00, "ait": 4000.00, "amount_invested": 400000.00},
+  {"institution": "Example Trust Bank PLC", "account": "300000000002", "kind": "fixed", "currency": "LKR", "balance": 1000000.00, "interest": 0, "ait": 0, "amount_invested": 1000000.00},
+  {"institution": "Example Trust Bank PLC", "account": "200000000003", "kind": "savings", "currency": "LKR", "balance": 500.00, "interest": 0, "ait": 0}
+ ],
+ "loans": [
+  {"institution": "Example Trust Bank PLC", "loan_no": "500000000001", "loan_type": "loan against fixed deposit", "date_granted": "2025-04-01",
+   "currency": "LKR", "amount_granted": 300000.00, "outstanding": 150000.00, "principal_repaid": 100000.00, "interest_paid": 20000.00, "security": "Lien over fixed deposit"},
+  {"institution": "Example Trust Bank PLC", "loan_no": "500000000002", "loan_type": "loan against fixed deposit", "date_granted": "2025-12-30",
+   "currency": "LKR", "amount_granted": 600000.00, "outstanding": 570000.00, "principal_repaid": 30000.00, "interest_paid": 15000.00, "security": "Lien over fixed deposit"}
+ ],
+ "properties": []}
