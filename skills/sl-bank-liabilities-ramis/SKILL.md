@@ -25,8 +25,8 @@ plan, use it: don't re-ask what it settled. Use the year's working folder
 and many arrive as **scanned images**. There are no text parsers yet. Claude
 reads each letter (rendering scans to images if needed) and writes it as
 canonical JSON (`references/data-model.md`). The script then checks it and
-builds the rows. Worked examples so far: DFCC Bank and Sampath Bank letters
-(`references/bank-letter-formats.md`).
+builds the rows. Worked examples so far: DFCC Bank, Sampath Bank and Nations
+Trust Bank letters (`references/bank-letter-formats.md`).
 
 Scripts in `scripts/`:
 

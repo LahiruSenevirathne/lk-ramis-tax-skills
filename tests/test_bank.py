@@ -80,3 +80,21 @@ def test_cli(tmp_path):
                   "--out", str(tmp_path / "t.xlsx"), "--ramis-json", str(out)])
     assert rc == 0
     assert set(json.loads(out.read_text())) == {"bank", "liabilities", "property", "acquired"}
+
+
+def test_ntb_style_letter():
+    # FD with capitalised earlier interest (balance > principal + net interest), a new FD with
+    # no interest yet, a small savings balance without interest, and two FD-lien loans:
+    # one taken before the Y/A (earlier repayments -> flagged), one inside it (reconciles).
+    doc = json.loads((FIX / "example_bank_c.json").read_text())
+    res = bb.build([doc], 2025)
+    assert res["problems"] == []
+    bank = {r["account"]: r for r in res["rows"]["bank"]}
+    assert set(bank) == {"300000000001", "300000000002", "200000000003"}   # 500.00 savings kept
+    assert (bank["300000000001"]["invested"], bank["300000000001"]["balance"]) == (400000.0, 460000.0)
+    assert bank["300000000002"]["interest"] == 0.0
+    old, new = res["rows"]["liabilities"]
+    assert (old["commenced"], old["original"], old["repaid"]) == ("2025-04-01", 300000.0, 100000.0)
+    assert any("…0001" in c and "outstanding is 150000" in c for c in res["needs_confirmation"])
+    assert not any("…0002" in c and "outstanding" in c for c in res["needs_confirmation"])
+    assert res["totals"]["liabilities_outstanding"] == 720000.0
